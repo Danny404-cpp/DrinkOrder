@@ -32,6 +32,7 @@
             rdoLarge = new RadioButton();
             rdoMedium = new RadioButton();
             groupBox2 = new GroupBox();
+            chkDouhua = new CheckBox();
             chkPudding = new CheckBox();
             chkCoconut = new CheckBox();
             chkPearl = new CheckBox();
@@ -43,10 +44,11 @@
             lstCart = new ListBox();
             lblCartTotal = new Label();
             groupBox4 = new GroupBox();
-            label1 = new Label();
-            txtPay = new TextBox();
-            btnPay = new Button();
             lblChange = new Label();
+            btnPay = new Button();
+            txtPay = new TextBox();
+            label1 = new Label();
+            btnNewOrder = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -74,6 +76,7 @@
             rdoLarge.TabStop = true;
             rdoLarge.Text = "大杯 50";
             rdoLarge.UseVisualStyleBackColor = true;
+            rdoLarge.CheckedChanged += rdoLarge_CheckedChanged;
             // 
             // rdoMedium
             // 
@@ -88,21 +91,32 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(chkDouhua);
             groupBox2.Controls.Add(chkPudding);
             groupBox2.Controls.Add(chkCoconut);
             groupBox2.Controls.Add(chkPearl);
-            groupBox2.Location = new Point(12, 108);
+            groupBox2.Location = new Point(12, 84);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(200, 93);
+            groupBox2.Size = new Size(200, 126);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "加料";
             groupBox2.Enter += groupBox2_Enter;
             // 
+            // chkDouhua
+            // 
+            chkDouhua.AutoSize = true;
+            chkDouhua.Location = new Point(5, 97);
+            chkDouhua.Name = "chkDouhua";
+            chkDouhua.Size = new Size(76, 19);
+            chkDouhua.TabIndex = 3;
+            chkDouhua.Text = "豆花 +15";
+            chkDouhua.UseVisualStyleBackColor = true;
+            // 
             // chkPudding
             // 
             chkPudding.AutoSize = true;
-            chkPudding.Location = new Point(6, 66);
+            chkPudding.Location = new Point(5, 72);
             chkPudding.Name = "chkPudding";
             chkPudding.Size = new Size(76, 19);
             chkPudding.TabIndex = 2;
@@ -112,7 +126,7 @@
             // chkCoconut
             // 
             chkCoconut.AutoSize = true;
-            chkCoconut.Location = new Point(6, 41);
+            chkCoconut.Location = new Point(5, 47);
             chkCoconut.Name = "chkCoconut";
             chkCoconut.Size = new Size(76, 19);
             chkCoconut.TabIndex = 1;
@@ -122,12 +136,13 @@
             // chkPearl
             // 
             chkPearl.AutoSize = true;
-            chkPearl.Location = new Point(6, 19);
+            chkPearl.Location = new Point(5, 22);
             chkPearl.Name = "chkPearl";
             chkPearl.Size = new Size(76, 19);
             chkPearl.TabIndex = 0;
             chkPearl.Text = "珍珠 +10";
             chkPearl.UseVisualStyleBackColor = true;
+            chkPearl.CheckedChanged += chkPearl_CheckedChanged;
             // 
             // btnCalc
             // 
@@ -198,6 +213,7 @@
             // 
             // groupBox4
             // 
+            groupBox4.Controls.Add(btnNewOrder);
             groupBox4.Controls.Add(lblChange);
             groupBox4.Controls.Add(btnPay);
             groupBox4.Controls.Add(txtPay);
@@ -209,39 +225,51 @@
             groupBox4.TabStop = false;
             groupBox4.Text = "付款";
             // 
-            // label1
+            // lblChange
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(6, 24);
-            label1.Name = "label1";
-            label1.Size = new Size(67, 15);
-            label1.TabIndex = 0;
-            label1.Text = "付款金額：";
-            // 
-            // txtPay
-            // 
-            txtPay.Location = new Point(66, 21);
-            txtPay.Name = "txtPay";
-            txtPay.Size = new Size(100, 23);
-            txtPay.TabIndex = 1;
+            lblChange.AutoSize = true;
+            lblChange.Location = new Point(0, 53);
+            lblChange.Name = "lblChange";
+            lblChange.Size = new Size(62, 15);
+            lblChange.TabIndex = 3;
+            lblChange.Text = "找零：0元";
+            lblChange.Click += lblChange_Click;
             // 
             // btnPay
             // 
-            btnPay.Location = new Point(203, 22);
+            btnPay.Location = new Point(189, 24);
             btnPay.Name = "btnPay";
             btnPay.Size = new Size(75, 23);
             btnPay.TabIndex = 2;
             btnPay.Text = "結帳";
             btnPay.UseVisualStyleBackColor = true;
+            btnPay.Click += btnPay_Click;
             // 
-            // lblChange
+            // txtPay
             // 
-            lblChange.AutoSize = true;
-            lblChange.Location = new Point(86, 56);
-            lblChange.Name = "lblChange";
-            lblChange.Size = new Size(65, 15);
-            lblChange.TabIndex = 3;
-            lblChange.Text = "找零：0 元";
+            txtPay.Location = new Point(73, 24);
+            txtPay.Name = "txtPay";
+            txtPay.Size = new Size(100, 23);
+            txtPay.TabIndex = 1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(0, 27);
+            label1.Name = "label1";
+            label1.Size = new Size(67, 15);
+            label1.TabIndex = 0;
+            label1.Text = "付款金額：";
+            // 
+            // btnNewOrder
+            // 
+            btnNewOrder.Location = new Point(189, 53);
+            btnNewOrder.Name = "btnNewOrder";
+            btnNewOrder.Size = new Size(75, 23);
+            btnNewOrder.TabIndex = 4;
+            btnNewOrder.Text = "結束訂單";
+            btnNewOrder.UseVisualStyleBackColor = true;
+            btnNewOrder.Click += btnNewOrder_Click;
             // 
             // Form1
             // 
@@ -292,5 +320,7 @@
         private Label lblChange;
         private Button btnPay;
         private TextBox txtPay;
+        private CheckBox chkDouhua;
+        private Button btnNewOrder;
     }
 }
